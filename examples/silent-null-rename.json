@@ -1,0 +1,39 @@
+{
+  "connector": {
+    "captured_tables": [
+      "public.orders",
+      "public.customers"
+    ],
+    "column_exclude_list": [],
+    "database": "postgres",
+    "errors_tolerance": "none",
+    "schema_history": null
+  },
+  "consumers": [
+    {
+      "name": "warehouse-orders-model",
+      "reads_columns": [
+        "id",
+        "total_amount"
+      ]
+    },
+    {
+      "name": "revenue-dashboard",
+      "reads_columns": [
+        "total_amount",
+        "created_at"
+      ]
+    }
+  ],
+  "migration": {
+    "column": "total_amount",
+    "new_column": "order_total",
+    "nullable": true,
+    "table": "public.orders",
+    "type": "rename_column"
+  },
+  "registry": {
+    "compatibility": "BACKWARD",
+    "converter": "avro"
+  }
+}

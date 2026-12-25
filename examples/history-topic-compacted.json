@@ -1,0 +1,34 @@
+{
+  "connector": {
+    "captured_tables": [
+      "shop.orders"
+    ],
+    "column_exclude_list": [],
+    "database": "mysql",
+    "errors_tolerance": "none",
+    "schema_history": {
+      "cleanup_policy": "compact,delete",
+      "partitions": 1,
+      "retention_ms": 604800000
+    }
+  },
+  "consumers": [
+    {
+      "name": "warehouse-orders-model",
+      "reads_columns": [
+        "id",
+        "total_amount"
+      ]
+    }
+  ],
+  "migration": {
+    "column": "discount_code",
+    "nullable": true,
+    "table": "shop.orders",
+    "type": "add_column"
+  },
+  "registry": {
+    "compatibility": "BACKWARD",
+    "converter": "avro"
+  }
+}
